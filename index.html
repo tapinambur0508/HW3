@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Blog</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ink: #1a1209;
+      --cream: #f7f3ec;
+      --warm: #e8e0d0;
+      --accent: #b5460f;
+      --muted: #7a6e62;
+      --rule: #c8bfb0;
+      --card: #ffffff;
+    }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--cream);
+      text-align: center;
+      padding: 3rem 1rem 0;
+      border-bottom: 2px solid var(--rule);
+    }
+
+    header .blog-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(3rem, 10vw, 6.5rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--ink);
+      position: relative;
+      display: inline-block;
+    }
+
+    header .tagline {
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      font-style: italic;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      padding: 1.2rem 1rem;
+    }
+
+    nav a {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* ── ARTICLES SECTION ── */
+    .articles-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--ink);
+      position: relative;
+    }
+
+    .articles-section h2::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 3rem;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    /* ── ARTICLE CARD ── */
+    article {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 1.25rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--rule);
+      transition: background 0.2s;
+    }
+
+    article:last-child {
+      border-bottom: none;
+    }
+
+    article:hover {
+      background: rgba(181, 70, 15, 0.03);
+    }
+
+    .article-thumb {
+      width: 110px;
+      height: 80px;
+      background: var(--warm);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .article-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--warm) 0%, var(--rule) 100%);
+      opacity: 0.6;
+    }
+
+    .article-body {}
+
+    .article-meta {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    article h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    article h3 a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    article h3 a:hover {
+      color: var(--accent);
+    }
+
+    article p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .read-more {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .read-more:hover {
+      border-color: var(--accent);
+    }
+
+    /* ── SIDEBAR ── */
+    aside {
+      position: sticky;
+      top: 1.5rem;
+    }
+
+    .sidebar-widget {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      padding: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sidebar-widget h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Search */
+    .search-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid var(--rule);
+      background: var(--cream);
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.85rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-box button {
+      padding: 0.55rem 1rem;
+      background: var(--ink);
+      color: var(--cream);
+      border: none;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .search-box button:hover {
+      background: var(--accent);
+    }
+
+    /* Category list */
+    .category-list {
+      list-style: none;
+    }
+
+    .category-list li {
+      border-bottom: 1px solid var(--warm);
+    }
+
+    .category-list li:last-child {
+      border-bottom: none;
+    }
+
+    .category-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      font-size: 0.88rem;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.2s, padding-left 0.2s;
+    }
+
+    .category-list a:hover {
+      color: var(--accent);
+      padding-left: 0.4rem;
+    }
+
+    .category-list .count {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--warm);
+      padding: 0.1rem 0.4rem;
+      border-radius: 2px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 2px solid var(--rule);
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 1rem;
+    }
+
+    footer p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 0.6rem;
+    }
+
+    footer .footer-links a {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    footer .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      article {
+        grid-template-columns: 90px 1fr;
+        gap: 1rem;
+      }
+
+      .article-thumb {
+        width: 90px;
+        height: 66px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      article {
+        grid-template-columns: 1fr;
+      }
+
+      .article-thumb {
+        width: 100%;
+        height: 140px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1 class="blog-title">BLOG</h1>
+    <p class="tagline">Ideas worth reading</p>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <main>
+
+      <!-- Articles -->
+      <section class="articles-section">
+        <h2>Latest Posts</h2>
+
+        <article>
+          <div class="article-thumb"></div>
+          <div class="article-body">
+            <p class="article-meta">March 28, 2024 &nbsp;·&nbsp; Technology</p>
+            <h3><a href="#">Article Title</a></h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do elusmod tempor incididunt ut labore...
+            </p>
+            <a href="#" class="read-more">Read more →</a>
+          </div>
+        </article>
+
+        <article>
+          <div class="article-thumb"></div>
+          <div class="article-body">
+            <p class="article-meta">March 21, 2024 &nbsp;·&nbsp; Design</p>
+            <h3><a href="#">Article Title</a></h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore...
+            </p>
+            <a href="#" class="read-more">Read more →</a>
+          </div>
+        </article>
+
+        <article>
+          <div class="article-thumb"></div>
+          <div class="article-body">
+            <p class="article-meta">March 14, 2024 &nbsp;·&nbsp; Lifestyle</p>
+            <h3><a href="#">Article Title</a></h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do elusmod tempor incididunt ut labore...
+            </p>
+            <a href="#" class="read-more">Read more →</a>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Sidebar -->
+      <aside>
+
+        <div class="sidebar-widget">
+          <div class="search-box">
+            <input type="text" placeholder="Search…" aria-label="Search">
+            <button type="button">Search</button>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h4>Categories</h4>
+          <ul class="category-list">
+            <li><a href="#">Category 1 <span class="count">12</span></a></li>
+            <li><a href="#">Category 2 <span class="count">8</span></a></li>
+            <li><a href="#">Category 3 <span class="count">5</span></a></li>
+            <li><a href="#">Category 4 <span class="count">3</span></a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-widget">
+          <h4>Categories</h4>
+          <ul class="category-list">
+            <li><a href="#">Category 1 <span class="count">9</span></a></li>
+            <li><a href="#">Category 2 <span class="count">6</span></a></li>
+            <li><a href="#">Category 3 <span class="count">4</span></a></li>
+          </ul>
+        </div>
+
+      </aside>
+
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2024 My Blog. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">RSS</a>
+    </div>
+  </footer>
+
+</body>
+
+</html>
